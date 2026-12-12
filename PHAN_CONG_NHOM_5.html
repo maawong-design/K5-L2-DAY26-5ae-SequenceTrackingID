@@ -1,0 +1,307 @@
+﻿<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Kế hoạch phân công chi tiết bài lab Day 26 cho nhóm 5 thành viên: gán cuboid 3D và tracking trên CVAT.">
+  <title>Kế hoạch phân công nhóm 5 — Day 26</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #17212b;
+      --muted: #536273;
+      --line: #d9e1e8;
+      --paper: #ffffff;
+      --wash: #f3f7fa;
+      --blue: #145da0;
+      --blue-soft: #e8f2fb;
+      --green: #167348;
+      --green-soft: #e8f6ee;
+      --amber: #8a5700;
+      --amber-soft: #fff4dc;
+      --red: #983c32;
+      --red-soft: #fff0ed;
+      --shadow: 0 10px 30px rgba(21, 43, 64, .08);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--wash);
+      color: var(--ink);
+      font: 16px/1.58 system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+    a { color: var(--blue); }
+    .page { width: min(1120px, calc(100% - 32px)); margin: 32px auto 56px; }
+    header {
+      padding: clamp(24px, 5vw, 48px);
+      color: white;
+      background: linear-gradient(125deg, #123e67, #176b83);
+      border-radius: 22px;
+      box-shadow: var(--shadow);
+    }
+    header .eyebrow { margin: 0 0 8px; color: #cce8f4; font-size: .82rem; font-weight: 750; letter-spacing: .12em; text-transform: uppercase; }
+    h1 { max-width: 780px; margin: 0; font-size: clamp(2rem, 5vw, 3.25rem); line-height: 1.12; }
+    header .lead { max-width: 790px; margin: 18px 0 0; color: #e6f2f8; font-size: 1.08rem; }
+    .meta { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 22px; }
+    .pill { padding: 6px 11px; border: 1px solid rgba(255,255,255,.35); border-radius: 99px; color: white; font-size: .88rem; }
+    nav { display: flex; flex-wrap: wrap; gap: 8px; margin: 20px 0; }
+    nav a { padding: 8px 12px; border: 1px solid var(--line); border-radius: 9px; background: var(--paper); text-decoration: none; font-size: .92rem; font-weight: 650; }
+    section { margin-top: 24px; padding: clamp(20px, 3.5vw, 32px); border: 1px solid var(--line); border-radius: 16px; background: var(--paper); box-shadow: var(--shadow); }
+    h2 { margin: 0 0 8px; font-size: clamp(1.4rem, 3vw, 2rem); line-height: 1.2; }
+    h3 { margin: 0 0 9px; font-size: 1.12rem; line-height: 1.3; }
+    p { margin: 8px 0; }
+    .intro { color: var(--muted); margin-top: 0; }
+    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: 18px; }
+    .card { padding: 18px; border: 1px solid var(--line); border-radius: 13px; background: #fff; }
+    .card:last-child:nth-child(odd) { grid-column: 1 / -1; }
+    .member-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 10px; }
+    .member-head h3 { margin: 0; }
+    .tag { flex: 0 0 auto; padding: 3px 9px; border-radius: 99px; background: var(--blue-soft); color: #124b7d; font-size: .78rem; font-weight: 750; }
+    .range { color: var(--muted); font-size: .93rem; }
+    .outputs { margin-top: 12px; padding: 11px 13px; border-left: 3px solid var(--green); border-radius: 4px 9px 9px 4px; background: var(--green-soft); }
+    .outputs strong { color: var(--green); }
+    .timeline { display: grid; grid-template-columns: 120px 1fr; gap: 0 16px; margin-top: 16px; }
+    .time { padding: 16px 0; color: var(--blue); font-weight: 800; border-bottom: 1px solid var(--line); }
+    .event { padding: 16px 0; border-bottom: 1px solid var(--line); }
+    .event p:first-child { margin-top: 0; }
+    .event p:last-child { margin-bottom: 0; }
+    .event ul, .card ul { margin: 7px 0 0; padding-left: 21px; }
+    li { margin: 4px 0; }
+    .callout { margin-top: 16px; padding: 15px 17px; border-radius: 11px; background: var(--amber-soft); color: #604200; }
+    .callout.red { background: var(--red-soft); color: #702b24; }
+    .callout.blue { background: var(--blue-soft); color: #173f61; }
+    code, pre { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; }
+    code { padding: 2px 5px; border-radius: 5px; background: #edf1f4; font-size: .9em; overflow-wrap: anywhere; }
+    pre { margin: 10px 0; padding: 14px; overflow-x: auto; border-radius: 10px; background: #17212b; color: #f5f8fa; font-size: .85rem; line-height: 1.5; }
+    pre code { padding: 0; background: transparent; color: inherit; white-space: pre; }
+    .table-wrap { overflow-x: auto; margin-top: 15px; }
+    table { width: 100%; border-collapse: collapse; min-width: 620px; }
+    th, td { padding: 10px 12px; border: 1px solid var(--line); text-align: left; vertical-align: top; }
+    th { background: #edf4f8; }
+    .checklist { columns: 2; column-gap: 36px; padding-left: 22px; }
+    .checklist li { break-inside: avoid; margin: 8px 0; }
+    .small { color: var(--muted); font-size: .91rem; }
+    footer { padding: 20px 5px; color: var(--muted); text-align: center; font-size: .9rem; }
+    @media (max-width: 700px) {
+      .page { width: min(100% - 20px, 1120px); margin-top: 10px; }
+      header { border-radius: 15px; }
+      .grid { grid-template-columns: 1fr; }
+      .card:last-child:nth-child(odd) { grid-column: auto; }
+      .timeline { grid-template-columns: 1fr; }
+      .time { padding-bottom: 0; border-bottom: 0; }
+      .event { padding-top: 5px; }
+      .checklist { columns: 1; }
+    }
+    @media print {
+      body { background: white; font-size: 11pt; }
+      .page { width: 100%; margin: 0; }
+      header, section { box-shadow: none; }
+      header { padding: 24px; print-color-adjust: exact; }
+      nav { display: none; }
+      section { break-inside: avoid; margin-top: 12px; padding: 18px; }
+      .card { break-inside: avoid; }
+      a { color: inherit; text-decoration: none; }
+      pre { white-space: pre-wrap; overflow-wrap: anywhere; print-color-adjust: exact; }
+      .pill, .tag, th, .outputs, .callout { print-color-adjust: exact; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header>
+      <p class="eyebrow">Kế hoạch làm việc · Day 26</p>
+      <h1>Phân công chi tiết cho nhóm 5 thành viên</h1>
+      <p class="lead">Bài lab gán cuboid 3D và tracking một chuỗi 25 frame LiDAR kèm ảnh camera trên CVAT 2.81.0. Trang này ghi rõ ai làm, làm ở bước nào và bàn giao kết quả gì.</p>
+      <div class="meta">
+        <span class="pill">5 thành viên</span>
+        <span class="pill">25 frame · 0–24</span>
+        <span class="pill">Thời lượng lab: 240 phút</span>
+        <span class="pill">Hai phase: Cuboid → Tracking</span>
+      </div>
+    </header>
+
+    <nav aria-label="Mục lục">
+      <a href="#phan-cong">Phân công</a>
+      <a href="#quy-trinh">Quy trình theo thời gian</a>
+      <a href="#lenh">Lệnh ghép và tự kiểm</a>
+      <a href="#ban-giao">Checklist bàn giao</a>
+    </nav>
+
+    <section id="phan-cong">
+      <h2>1. Phân công theo thành viên</h2>
+      <p class="intro">STT dưới đây phải được giữ thống nhất trong <code>TEAM.md</code>, tên file JSON và tên khúc frame. Các khúc liền nhau gối đúng một frame.</p>
+      <div class="grid">
+        <article class="card">
+          <div class="member-head"><h3>Thành viên 1 — Trưởng nhóm</h3><span class="tag">STT 1</span></div>
+          <p class="range"><strong>Khúc:</strong> frame 0–3 · <strong>File:</strong> <code>1.json</code></p>
+          <ul>
+            <li>Fork repo đề, đặt public đúng mẫu tên; mời bốn thành viên làm collaborator.</li>
+            <li>Điền thông tin nhóm và thành viên trong <code>TEAM.md</code>; chép ba sổ mẫu từ <code>mau/</code> ra thư mục gốc.</li>
+            <li>Tự gán cuboid và tracking trong khúc 0–3; xuất file cá nhân trước khi sửa sau kiểm chéo.</li>
+            <li>Chạy lệnh ghép đủ 5 file, xem báo cáo khác biệt, ghép lại sau khi các lỗi được xử lý.</li>
+            <li>Quản lý các commit/mốc nộp; đảm bảo cả nhóm biết kết quả ghép đang dùng.</li>
+          </ul>
+          <div class="outputs"><strong>Kết quả cần có:</strong> repo nhóm public; <code>TEAM.md</code> và ba sổ ở gốc; <code>nop_bai/p1/1.json</code>, <code>p1/goc/1.json</code>, <code>p2/1.json</code>, <code>p2/goc/1.json</code>; hai file ghép nhóm.</div>
+        </article>
+        <article class="card">
+          <div class="member-head"><h3>Thành viên 2 — Giữ guideline</h3><span class="tag">STT 2</span></div>
+          <p class="range"><strong>Khúc:</strong> frame 3–7 · <strong>File:</strong> <code>2.json</code></p>
+          <ul>
+            <li>Đọc <code>GUIDELINE.md</code>, nhắc nhóm áp dụng thống nhất 5 lớp và điều kiện đưa vật vào gán.</li>
+            <li>Chủ trì ghi các ca chưa rõ, quyết định đã thống nhất và ví dụ frame vào <code>QUYET_DINH.md</code>.</li>
+            <li>Gán cuboid và tracking ở khúc 3–7; so khớp vật ở frame gối 3 và frame 0/12 trong buổi hiệu chỉnh.</li>
+            <li>Khi có bất đồng, đối chiếu ảnh và point cloud, ghi quy ước sau khi cả nhóm chốt.</li>
+          </ul>
+          <div class="outputs"><strong>Kết quả cần có:</strong> bản ghi quyết định cụ thể trong <code>QUYET_DINH.md</code>; các file cá nhân <code>p1/2.json</code>, <code>p1/goc/2.json</code>, <code>p2/2.json</code>, <code>p2/goc/2.json</code>.</div>
+        </article>
+        <article class="card">
+          <div class="member-head"><h3>Thành viên 3 — Giữ sổ ID</h3><span class="tag">STT 3</span></div>
+          <p class="range"><strong>Khúc:</strong> frame 7–11 · <strong>File:</strong> <code>3.json</code></p>
+          <ul>
+            <li>Trong Phase 1, gán cuboid ở khúc 7–11 như các thành viên khác.</li>
+            <li>Trong Phase 2, điều phối việc cấp <code>gid</code> theo thứ tự từ thành viên 1 đến 5.</li>
+            <li>Ghi mỗi ID mới vào <code>SO_ID.csv</code>: lớp, mô tả nhận dạng, frame đầu/cuối, người cấp.</li>
+            <li>Kiểm tra ID của vật ở frame gối 7 với thành viên 2 và ở frame gối 11 với thành viên 4.</li>
+          </ul>
+          <div class="outputs"><strong>Kết quả cần có:</strong> <code>SO_ID.csv</code> khớp với ID trong annotation; các file <code>p1/3.json</code>, <code>p1/goc/3.json</code>, <code>p2/3.json</code>, <code>p2/goc/3.json</code>.</div>
+        </article>
+        <article class="card">
+          <div class="member-head"><h3>Thành viên 4 — QC và kiểm chéo</h3><span class="tag">STT 4</span></div>
+          <p class="range"><strong>Khúc:</strong> frame 11–16 · <strong>File:</strong> <code>4.json</code></p>
+          <ul>
+            <li>Gán cuboid và tracking trong khúc 11–16; đối chiếu vật ở frame gối 11 với thành viên 3 và frame 16 với thành viên 5.</li>
+            <li>Điều phối kiểm chéo vòng tròn: người 1→2, 2→3, 3→4, 4→5, 5→1.</li>
+            <li>Ghi lỗi rõ frame, vật/ID, vấn đề và trạng thái sửa trong <code>KIEM_CHEO.md</code>.</li>
+            <li>Kiểm tra các điểm nối, track bị đứt, ID bị đổi và thuộc tính Occluded/Outside.</li>
+          </ul>
+          <div class="outputs"><strong>Kết quả cần có:</strong> <code>KIEM_CHEO.md</code> có lỗi cụ thể và trạng thái xử lý; các file <code>p1/4.json</code>, <code>p1/goc/4.json</code>, <code>p2/4.json</code>, <code>p2/goc/4.json</code>.</div>
+        </article>
+        <article class="card">
+          <div class="member-head"><h3>Thành viên 5 — Rà kích thước/hướng và báo cáo</h3><span class="tag">STT 5</span></div>
+          <p class="range"><strong>Khúc:</strong> frame 16–24 · <strong>File:</strong> <code>5.json</code></p>
+          <ul>
+            <li>Gán cuboid và tracking trong khúc 16–24; đối chiếu điểm nối frame 16 với thành viên 4.</li>
+            <li>Rà kích thước, hướng và độ ổn định của cuboid tại các frame gối cũng như báo cáo ghép khác biệt.</li>
+            <li>Tổng hợp <code>report/team/group_report.md</code>: số bất đồng ban đầu/sau sửa, ba ca khó và cách nhóm xử lý.</li>
+            <li>Kiểm tra mọi thành viên đã tạo báo cáo cá nhân đúng tên file trước khi nộp.</li>
+          </ul>
+          <div class="outputs"><strong>Kết quả cần có:</strong> phần QC hình học và <code>report/team/group_report.md</code> hoàn chỉnh; các file <code>p1/5.json</code>, <code>p1/goc/5.json</code>, <code>p2/5.json</code>, <code>p2/goc/5.json</code>.</div>
+        </article>
+      </div>
+      <div class="callout blue"><strong>Quy tắc gối frame:</strong> thành viên 1/2 cùng rà frame 3; 2/3 rà frame 7; 3/4 rà frame 11; 4/5 rà frame 16. Frame 0 và 12 là bài hiệu chỉnh chung trước khi chia việc. Với mỗi vật ở điểm nối, thống nhất có/không, lớp, kích thước và hướng.</div>
+    </section>
+
+    <section id="quy-trinh">
+      <h2>2. Quy trình: bước làm và kết quả cần có</h2>
+      <p class="intro">Bám theo thời lượng buổi lab 240 phút trong repo. Mỗi thành viên làm trên task CVAT của mình; file cá nhân được ghép sau khi xuất.</p>
+      <div class="timeline">
+        <div class="time">Phút 0–20<br>Chuẩn bị</div>
+        <div class="event">
+          <p><strong>Ai làm:</strong> Thành viên 1 thiết lập repo; cả 5 người chuẩn bị CVAT.</p>
+          <ul>
+            <li>Fork repo public, mời collaborator; điền tên, MSSV, email, STT, vai trò và khúc frame trong <code>TEAM.md</code>.</li>
+            <li>Chép <code>mau/QUYET_DINH.md</code>, <code>mau/SO_ID.csv</code>, <code>mau/KIEM_CHEO.md</code> ra gốc repo.</li>
+            <li>Mỗi người mở CVAT 2.81.0, tạo task <code>P1</code> bằng Create from backup từ <code>cvat/d26_nhom_backup.zip</code>.</li>
+          </ul>
+          <div class="outputs"><strong>Bàn giao:</strong> repo public đã điền nhóm; task P1 mở được và thấy point cloud, ảnh, 5 lớp, 25 frame 0–24.</div>
+        </div>
+        <div class="time">Phút 20–40<br>Hiệu chỉnh</div>
+        <div class="event">
+          <p><strong>Ai làm:</strong> Cả 5 người cùng gán độc lập frame 0 và 12; thành viên 2 tổng hợp quy ước.</p>
+          <ul><li>So số vật, tên lớp, cách ôm khối, đáy, hướng và kích thước; ghi từng bất đồng và cách chốt.</li></ul>
+          <div class="outputs"><strong>Bàn giao:</strong> <code>QUYET_DINH.md</code> có quyết định nhóm; mọi người dùng chung một chuẩn gán.</div>
+        </div>
+        <div class="time">Phút 40–110<br>Phase 1</div>
+        <div class="event">
+          <p><strong>Ai làm:</strong> Mỗi thành viên gán khúc đã phân công ở chế độ Shape. Thành viên 5 rà thêm kích thước/hướng.</p>
+          <ul>
+            <li>Gán mọi vật đủ điều kiện: nhìn thấy trong ảnh, trong 40 m, có ít nhất 10 điểm LiDAR.</li>
+            <li>Gán đúng lớp, khối khít thân, đáy chạm đường, đúng hướng; đánh dấu occlusion/truncated/uncertain theo guideline. Để trống <code>gid</code>.</li>
+            <li>Xuất annotation thành <code>nop_bai/p1/&lt;STT&gt;.json</code>, sau đó sao nguyên bản sang <code>nop_bai/p1/goc/&lt;STT&gt;.json</code>.</li>
+          </ul>
+          <div class="outputs"><strong>Bàn giao:</strong> đủ 5 file P1 và 5 bản gốc trong <code>goc/</code>; bản gốc được giữ nguyên để chấm phần cá nhân.</div>
+        </div>
+        <div class="time">Phút 110–130<br>Chốt P1</div>
+        <div class="event">
+          <p><strong>Ai làm:</strong> Thành viên 4 điều phối kiểm chéo; chủ khúc tự sửa; thành viên 1 ghép.</p>
+          <ul>
+            <li>Kiểm chéo theo vòng; rà tất cả điểm nối và ghi lỗi/trạng thái vào <code>KIEM_CHEO.md</code>.</li>
+            <li>Ghép 5 JSON bằng lệnh bên dưới; xử lý các dòng trong <code>khac_biet_p1.csv</code>; ghép lại.</li>
+            <li>Chép <code>nhom_p1.json</code> thành <code>nop_bai/p1/nhom.json</code>; tự kiểm với số người là 5.</li>
+            <li>Commit và push thông điệp <code>Phase 1</code> trước phút 130. Trưởng nhóm nộp form Phase 1.</li>
+          </ul>
+          <div class="outputs"><strong>Bàn giao:</strong> commit Phase 1 có 5 JSON cá nhân, 5 bản gốc, <code>nhom.json</code>, <code>TEAM.md</code>, <code>QUYET_DINH.md</code>.</div>
+        </div>
+        <div class="time">Phút 130–140<br>Nghỉ</div>
+        <div class="event"><p><strong>Kết quả:</strong> giữ nguyên mốc Phase 1 đã push; không chỉnh sửa <code>nop_bai/p1/</code> sau phút 130.</p></div>
+        <div class="time">Phút 140–200<br>Phase 2</div>
+        <div class="event">
+          <p><strong>Ai làm:</strong> Mỗi người tracking trong khúc của mình; thành viên 3 điều phối cấp ID; thành viên 4 rà lỗi Track.</p>
+          <ul>
+            <li>Mỗi người cập nhật repo, tái tạo backup ghép P1 từ đủ 5 file, rồi mở backup thành task <code>P2</code>.</li>
+            <li>Dùng Merge (<code>M</code>) nối các cuboid cùng một vật trong toàn khúc. Vật chỉ xuất hiện một frame vẫn phải nhập <code>gid</code> đúng.</li>
+            <li>Cấp số <code>gid</code> dương liên tiếp từ đầu chuỗi; giữ nguyên ID của vật qua frame gối. Ghi mọi ID mới vào <code>SO_ID.csv</code>.</li>
+            <li>Vật bị che hẳn: dùng Occluded (<code>Q</code>); ra khỏi vùng gán: Outside (<code>O</code>). Không nhầm với thuộc tính <code>occlusion</code>.</li>
+            <li>Xuất file P2, sao bản nguyên vẹn sang thư mục <code>goc/</code>.</li>
+          </ul>
+          <div class="outputs"><strong>Bàn giao:</strong> đủ 5 file <code>p2/&lt;STT&gt;.json</code> và 5 bản gốc; <code>SO_ID.csv</code> có thông tin ID đã cấp.</div>
+        </div>
+        <div class="time">Phút 200–225<br>Ghép P2</div>
+        <div class="event">
+          <p><strong>Ai làm:</strong> Thành viên 1 ghép; thành viên 3 đối chiếu sổ ID; thành viên 4/5 rà lỗi tracking và hình học.</p>
+          <ul>
+            <li>Ghép đủ 5 file P2 với <code>--track</code>; sửa các bất đồng trong <code>khac_biet_p2.csv</code> rồi ghép lại.</li>
+            <li>Mở backup trong CVAT, chọn Color by → Instance, tua toàn bộ 25 frame, tập trung các điểm nối.</li>
+            <li>Chép <code>nhom_p2.json</code> thành <code>nop_bai/p2/nhom.json</code>.</li>
+          </ul>
+          <div class="outputs"><strong>Bàn giao:</strong> <code>nop_bai/p2/nhom.json</code> và sổ ID đã rà; mỗi vật có Track/<code>gid</code> ổn định, không gãy hoặc đổi ID tại điểm nối.</div>
+        </div>
+        <div class="time">Phút 225–240<br>Nộp cuối</div>
+        <div class="event">
+          <p><strong>Ai làm:</strong> Thành viên 5 tổng hợp báo cáo nhóm; từng người viết báo cáo cá nhân; thành viên 1 kiểm repo và push.</p>
+          <ul>
+            <li>Ghi số bất đồng ban đầu/sau xử lý, ba ca khó và cách quyết định vào <code>group_report.md</code>.</li>
+            <li>Mỗi người tạo <code>report/team/&lt;MSSV&gt;_&lt;HoTen&gt;.md</code>.</li>
+            <li>Chạy tự kiểm Phase 2, xem <code>git status --short</code>, commit/push và xác nhận repo public.</li>
+            <li>Mỗi thành viên tự nộp link repo trên LMS bằng tài khoản cá nhân.</li>
+          </ul>
+          <div class="outputs"><strong>Bàn giao:</strong> repo public đủ hiện vật; kiểm tra báo <code>0 lỗi</code>; cả 5 thành viên đã nộp link LMS.</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="lenh">
+      <h2>3. Lệnh ghép và tự kiểm cho nhóm 5</h2>
+      <p class="intro">Chạy tại thư mục gốc repo bằng PowerShell. File zip tạo ra để mở trong CVAT, không đưa vào Git.</p>
+      <h3>Ghép Phase 1</h3>
+      <pre><code>python tools/ghep.py nop_bai/p1/1.json nop_bai/p1/2.json nop_bai/p1/3.json nop_bai/p1/4.json nop_bai/p1/5.json --goc cvat/d26_nhom_backup.zip --ra nhom_p1.zip --bao-cao khac_biet_p1.csv</code></pre>
+      <h3>Ghép Phase 2</h3>
+      <pre><code>python tools/ghep.py nop_bai/p2/1.json nop_bai/p2/2.json nop_bai/p2/3.json nop_bai/p2/4.json nop_bai/p2/5.json --goc cvat/d26_nhom_backup.zip --ra nhom_p2.zip --bao-cao khac_biet_p2.csv --track</code></pre>
+      <h3>Tự kiểm</h3>
+      <pre><code>python tools/kiem_tra.py --phase 1 --so-nguoi 5
+python tools/kiem_tra.py --phase 2 --so-nguoi 5
+git status --short</code></pre>
+      <div class="callout"><strong>Thứ tự sửa:</strong> đọc từng dòng báo cáo khác biệt → xác định thành viên/chủ khúc liên quan → sửa trong CVAT/file làm việc → xuất lại JSON → ghép lại → xác nhận báo cáo và tự kiểm.</div>
+    </section>
+
+    <section id="ban-giao">
+      <h2>4. Checklist bàn giao cuối</h2>
+      <ul class="checklist">
+        <li><code>TEAM.md</code> có 5 thành viên, STT khớp file và khúc frame.</li>
+        <li>Gốc repo có <code>QUYET_DINH.md</code>, <code>SO_ID.csv</code>, <code>KIEM_CHEO.md</code>.</li>
+        <li>P1 có <code>1.json</code>–<code>5.json</code>, <code>nhom.json</code>, đủ 5 bản trong <code>goc/</code>.</li>
+        <li>P2 có <code>1.json</code>–<code>5.json</code>, <code>nhom.json</code>, đủ 5 bản trong <code>goc/</code>.</li>
+        <li><code>SO_ID.csv</code> khớp ID dùng trong tracking; ghi lớp, mô tả, frame đầu/cuối và người cấp.</li>
+        <li><code>KIEM_CHEO.md</code> ghi vấn đề thực tế và trạng thái sửa.</li>
+        <li>Có <code>report/team/group_report.md</code> và 5 báo cáo cá nhân đúng mẫu tên.</li>
+        <li>Tự kiểm Phase 2 với <code>--so-nguoi 5</code> báo 0 lỗi.</li>
+        <li>Repo public; không commit zip sinh thêm, dữ liệu giải nén, token, mật khẩu hoặc <code>.env</code>.</li>
+        <li>Cả 5 người tự nộp link repo nhóm trên LMS.</li>
+      </ul>
+      <div class="callout red"><strong>Lưu ý quan trọng:</strong> bài lab yêu cầu thành viên tự gán tay trên CVAT. Không dùng model/auto-annotation hoặc nhãn ngoài để tạo hay sửa cuboid/Track. Lưu bản gốc vào <code>goc/</code> trước khi chỉnh sau kiểm chéo; không sửa P1 sau mốc push phút 130.</div>
+      <p class="small">Tài liệu tham chiếu trong repo: <code>README.md</code>, <code>PHOI_HOP.md</code>, <code>HUONG_DAN.md</code>, <code>CHECKPOINTS.md</code>, <code>SUBMISSION.md</code>, <code>GUIDELINE.md</code>, <code>RULES.md</code>.</p>
+    </section>
+    <footer>Day 26 · Kế hoạch nhóm 5 · Có thể in trang này bằng Print / Save as PDF.</footer>
+  </main>
+</body>
+</html>

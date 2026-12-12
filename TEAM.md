@@ -2,9 +2,9 @@
 
 ## Thông tin nhóm
 
-- Tên nhóm:
-- Lớp / Level:
-- Repo nhóm: `K5-<Level>-DAY26-<TenNhom>-SequenceTrackingID`
+- Tên nhóm: 5ae
+- Lớp / Level: L2
+- Repo nhóm: `https://github.com/maawong-design/K5-L2-DAY26-5ae-SequenceTrackingID`
 
 ## Thành viên
 
@@ -12,12 +12,13 @@ Số thứ tự (`STT`) trong bảng này phải khớp với tên tệp cá nh�
 
 | STT | Họ tên | MSSV | Email | Khúc (frame) | Vai trò |
 | --: | ------ | ---- | ----- | ------------ | ------- |
-|   1 | ...    | ...  | ...   | 0–4          | Trưởng nhóm |
-|   2 | ...    | ...  | ...   | 4–9          | Giữ guideline |
-|   3 | ...    | ...  | ...   | 9–15         | Giữ sổ ID |
-|   4 | ...    | ...  | ...   | 15–24        | QC (kiêm viết báo cáo & kiểm hướng/kích thước nếu nhóm 4) |
+|   1 | Mai Văn Phong | 2A202603256 | Cần điền email | 0–3 | Trưởng nhóm, ghép file và quản lý repo |
+|   2 | Cần điền | Cần điền | Cần điền | 3–7 | Giữ guideline, ghi `QUYET_DINH.md` |
+|   3 | Cần điền | Cần điền | Cần điền | 7–11 | Giữ sổ ID, ghi `SO_ID.csv` |
+|   4 | Cần điền | Cần điền | Cần điền | 11–16 | QC, ghi `KIEM_CHEO.md` |
+|   5 | Cần điền | Cần điền | Cần điền | 16–24 | Rà hướng/kích thước, tổng hợp báo cáo nhóm |
 
-*(Nếu nhóm 5 hoặc 6 người, thêm dòng 5, 6 và cập nhật cột `Khúc (frame)` đúng theo bảng chia khúc trong `PHOI_HOP.md`.)*
+Điền họ tên, MSSV và email của cả 5 người trước khi nộp. STT phải khớp tên file `1.json`–`5.json`.
 
 ## Cá nhân
 

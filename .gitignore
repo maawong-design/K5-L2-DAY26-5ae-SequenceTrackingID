@@ -1,5 +1,6 @@
 *.zip
 !cvat/*.zip
+.cvat_pat
 __pycache__/
 .DS_Store
 /nhom_p*.json
