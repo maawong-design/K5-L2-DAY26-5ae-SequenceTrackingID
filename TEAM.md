@@ -13,7 +13,7 @@ Số thứ tự (`STT`) trong bảng này phải khớp với tên tệp cá nh�
 | STT | Họ tên | MSSV | Email | Khúc (frame) | Vai trò |
 | --: | ------ | ---- | ----- | ------------ | ------- |
 |   1 | Mai Văn Phong | 2A202603256 | Cần điền email | 0–3 | Trưởng nhóm, ghép file và quản lý repo |
-|   2 | Cần điền | Cần điền | Cần điền | 3–7 | Giữ guideline, ghi `QUYET_DINH.md` |
+|   2 | Hoàng Quang Trường | 2A202603347 | 352847425+truonghoangg25@users.noreply.github.com | 3–7 | Giữ guideline, ghi `QUYET_DINH.md` |
 |   3 | Nguyễn Nhân Thành Long | 2A202603310 | longnguyen5324@gmail.com | 7–11 | Giữ sổ ID, ghi `SO_ID.csv` |
 |   4 | Cần điền | Cần điền | Cần điền | 11–16 | QC, ghi `KIEM_CHEO.md` |
 |   5 | Cần điền | Cần điền | Cần điền | 16–24 | Rà hướng/kích thước, tổng hợp báo cáo nhóm |
